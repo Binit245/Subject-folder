@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Subjects</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Subject Management</div>
+        <div class="nav-links">
+            <span class="user-name">Welcome, <%= user.username %></span>
+            <a href="/logout" class="nav-link">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <h1>Subjects</h1>
+        
+        <% if (subjects.length === 0) { %>
+            <p class="no-data">No subjects found. Add some subjects to get started.</p>
+        <% } else { %>
+            <div class="subjects-grid">
+                <% subjects.forEach(function(subject) { %>
+                    <div class="subject-card">
+                        <img src="<%= subject.image %>" alt="<%= subject.subjectName %>" class="subject-image">
+                        <div class="subject-info">
+                            <h2><%= subject.subjectName %></h2>
+                            <p class="subject-detail"><strong>Price:</strong> $<%= subject.price %></p>
+                            <p class="subject-detail"><strong>Units:</strong> <%= subject.units %></p>
+                            <p class="subject-detail"><strong>Teacher:</strong> <%= subject.teacherName %></p>
+                            <p class="subject-detail"><small>Created: <%= subject.createdAt.toLocaleDateString() %></small></p>
+                            <a href="/subject/<%= subject._id %>/edit" class="btn btn-secondary">Edit</a>
+                        </div>
+                    </div>
+                <% }); %>
+            </div>
+        <% } %>
+    </div>
+</body>
+</html>

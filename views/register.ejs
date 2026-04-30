@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Subject Management</div>
+        <div class="nav-links">
+            <a href="/login" class="nav-link">Login</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="form-container">
+            <h1>Register</h1>
+            
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="error-message"><%= error %></div>
+            <% } %>
+            
+            <form action="/register" method="POST">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="favSubject">Favorite Subject</label>
+                    <input type="text" id="favSubject" name="favSubject" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Age</label>
+                    <input type="number" id="age" name="age" min="1" max="150" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="collegeYear">College Year</label>
+                    <select id="collegeYear" name="collegeYear" required>
+                        <option value="">Select Year</option>
+                        <option value="1st YEAR">1st YEAR</option>
+                        <option value="2nd YEAR">2nd YEAR</option>
+                        <option value="3rd YEAR">3rd YEAR</option>
+                        <option value="4th YEAR">4th YEAR</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="teacherName">Teacher Name</label>
+                    <input type="text" id="teacherName" name="teacherName" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+            
+            <p class="form-footer">Already have an account? <a href="/login">Login here</a></p>
+        </div>
+    </div>
+</body>
+</html>

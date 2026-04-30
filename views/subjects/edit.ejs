@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Subject</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">Subject Management</div>
+        <div class="nav-links">
+            <span class="user-name">Welcome, <%= user.username %></span>
+            <a href="/subject" class="nav-link">Back to Subjects</a>
+            <a href="/logout" class="nav-link">Logout</a>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <div class="form-container">
+            <h1>Edit Subject</h1>
+            <p class="info-message">Note: Subject Name cannot be changed.</p>
+            
+            <% if (typeof error !== 'undefined' && error) { %>
+                <div class="error-message"><%= error %></div>
+            <% } %>
+            
+            <form action="/subject/<%= subject._id %>?_method=PUT" method="POST">
+                <div class="form-group">
+                    <label for="subjectName">Subject Name</label>
+                    <input type="text" id="subjectName" name="subjectName" value="<%= subject.subjectName %>" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="price">Price</label>
+                    <input type="number" id="price" name="price" value="<%= subject.price %>" step="0.01" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="image">Image URL</label>
+                    <input type="text" id="image" name="image" value="<%= subject.image %>" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="units">Units</label>
+                    <input type="text" id="units" name="units" value="<%= subject.units %>" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="teacherName">Teacher Name</label>
+                    <input type="text" id="teacherName" name="teacherName" value="<%= subject.teacherName %>" required>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Update Subject</button>
+                    <a href="/subject" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
